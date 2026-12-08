@@ -1,0 +1,25 @@
+# Secrets & Environment
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+
+# Local raw documents & unredacted GIS data (kept local only)
+local_docs_text/
+raw_local_data/
+*.pdf
+*.docx
+*.xlsx
+*.shp
+*.dbf
+*.shx
+*.prj
+*.gpkg
+
+# Python & OS
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.ipynb_checkpoints/

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garissa Adaptation Atlas &amp; Shirika Plan Sovereign GeoAI Hub</title>
+  <meta name="description" content="From Aid to Sovereign Integration: Agentic GeoAI, Garissa Adaptation Atlas, Merti Aquifer ML, Somali Ethnobotany & Low-Connectivity Civic Intelligence for Shirika Plan & GISEDP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">GA</div>
+        <div>
+          <div class="brand-title" data-i18n="brand_title">Garissa Adaptation Atlas &amp; Shirika Sovereign Hub</div>
+          <div class="brand-sub" data-i18n="brand_sub">Agentic GeoAI • Merti Aquifer ML • GISEDP &amp; CIDP III • Af-Soomaali Civic Intelligence</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="lang-toggle" aria-label="Switch language between English and Somali">
+          🌐 <span id="lang-label">Af-Soomaali</span>
+        </button>
+        <button type="button" class="pill-btn" id="open-gemini-btn">
+          <span class="status-dot offline" id="gemini-dot"></span>
+          <span id="gemini-btn-label">Gemini API: Offline Mode</span>
+        </button>
+        <button type="button" class="pill-btn accent" id="open-aifod-btn">
+          🌍 AIFOD 2027 Brief
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Accessible Single-Row Scrollable Tablist (Modern Web Guidance) -->
+  <nav class="tabbar-wrap" aria-label="Portal sections">
+    <div class="tablist" role="tablist" aria-label="Garissa Adaptation Atlas Views">
+      <button type="button" role="tab" id="tab-atlas" aria-selected="true" data-panel="panel-atlas" data-i18n="tab_atlas">🗺️ Adaptation Atlas &amp; Simulator</button>
+      <button type="button" role="tab" id="tab-aquifer" aria-selected="false" data-panel="panel-aquifer" data-i18n="tab_aquifer">💧 Merti Aquifer &amp; Water ML</button>
+      <button type="button" role="tab" id="tab-land" aria-selected="false" data-panel="panel-land" data-i18n="tab_land">🌳 Deforestation, Land &amp; Climate</button>
+      <button type="button" role="tab" id="tab-culture" aria-selected="false" data-panel="panel-culture" data-i18n="tab_culture">🌿 Somali Culture, Faith &amp; AI</button>
+      <button type="button" role="tab" id="tab-shirika" aria-selected="false" data-panel="panel-shirika" data-i18n="tab_shirika">🤝 Shirika, REACH 2026 &amp; Hope</button>
+      <button type="button" role="tab" id="tab-agents" aria-selected="false" data-panel="panel-agents" data-i18n="tab_agents">🤖 Agentic GeoAI &amp; GRM</button>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+    <!-- ==================== PANEL 1: ADAPTATION ATLAS & SIMULATOR ==================== -->
+    <section id="panel-atlas" role="tabpanel" aria-labelledby="tab-atlas" tabindex="0">
+      <div class="panel-inner">
+        <div class="hero">
+          <div class="hero-badge-row">
+            <span class="hero-badge">🇰🇪 Garissa County CIDP III &amp; GISEDP</span>
+            <span class="hero-badge">📜 Shirika Plan (2025–2035)</span>
+            <span class="hero-badge">🛰️ CGIAR AAAA Concept Adapted for Garissa</span>
+            <span class="hero-badge">🔒 Kenya DPA 2019 PII-Redacted Open Science</span>
+          </div>
+          <h1 data-i18n="hero_title">From Aid to Sovereign Integration: Garissa Adaptation Atlas</h1>
+          <p data-i18n="hero_desc">
+            A factual, community-consumable GeoAI platform uniting 190 field-surveyed Garissa boreholes, 325 water pans,
+            31 years of Copernicus ERA5 satellite climate records (1995–2025), June 2026 REACH MSNA evidence, and Somali
+            indigenous knowledge to guide climate-resilient investments across Garissa's 7 host sub-counties and 4 Dadaab refugee hubs.
+          </p>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-grid" id="kpi-strip">
+          <div class="kpi-card sky">
+            <div class="kpi-label" data-i18n="kpi_pop">Dadaab Refugee Hub (June 2026)</div>
+            <div class="kpi-val">420,058</div>
+            <div class="kpi-sub">49% of Kenya's 857,065 refugees (UNHCR/REACH)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-i18n="kpi_bh">Field Boreholes Analyzed</div>
+            <div class="kpi-val" id="kpi-bh-val">190</div>
+            <div class="kpi-sub">Serving 82,634 HHs &amp; 473,929+ livestock/day</div>
+          </div>
+          <div class="kpi-card coral">
+            <div class="kpi-label" data-i18n="kpi_diesel">Diesel-Only Boreholes</div>
+            <div class="kpi-val">61.3%</div>
+            <div class="kpi-sub">87 of 142 known-power boreholes — fuel risk!</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label" data-i18n="kpi_warm">Observed ERA5 Warming</div>
+            <div class="kpi-val" id="kpi-warm-val">+0.52°C/dec</div>
+            <div class="kpi-sub">Dadaab Tmax +1.06°C; Garissa Town +1.30°C (1995–2025)</div>
+          </div>
+          <div class="kpi-card emerald">
+            <div class="kpi-label" data-i18n="kpi_prosopis">Invasive Prosopis (Mathenge)</div>
+            <div class="kpi-val">631 km²</div>
+            <div class="kpi-sub">Convertible to briquettes &amp; green jobs (KEFRI/ILO)</div>
+          </div>
+          <div class="kpi-card indigo">
+            <div class="kpi-label" data-i18n="kpi_duksi">Duksi / Madrassa Reach</div>
+            <div class="kpi-val">73% / 42%</div>
+            <div class="kpi-sub">Dadaab / Garissa host out-of-formal-school youth</div>
+          </div>
+        </div>
+
+        <!-- Interactive Hybrid + OpenStreetMap Map -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" data-i18n="map_title">Garissa County &amp; Dadaab Multi-Hazard Hybrid GIS Map</h2>
+              <p class="card-sub">Switch between Satellite Hybrid &amp; OpenStreetMap. Click any Sub-County, Dadaab Camp, Borehole, Mosque, or Wildlife Sanctuary to inspect verified data.</p>
+            </div>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <span class="tag observed">Real County GeoJSON (300 KB Low-Bandwidth)</span>
+              <span class="tag ml">ML Borehole Risk Overlay</span>
+            </div>
+          </div>
+          <div class="map-shell">
+            <div id="atlas-map" aria-label="Interactive Garissa Adaptation Atlas Map"></div>
+            <aside class="map-sidebar">
+              <div>
+                <div class="kpi-label" style="margin-bottom:0.45rem;">Active GIS Layers</div>
+                <div class="layer-list" id="layer-controls">
+                  <label class="layer-toggle"><span><span class="legend-dot" style="background:#0f766e"></span>7 Sub-Counties (Priority)</span><input type="checkbox" data-layer="subcounties" checked /></label>
+                  <label class="layer-toggle"><span><span class="legend-dot" style="background:#dc2626"></span>4 Dadaab Camps (Shirika)</span><input type="checkbox" data-layer="camps" checked /></label>
+                  <label class="layer-toggle"><span><span class="legend-dot" style="background:#0284c7"></span>190 Boreholes (ML Risk)</span><input type="checkbox" data-layer="boreholes" checked /></label>
+                  <label class="layer-toggle"><span><span class="legend-dot" style="background:#38bdf8"></span>Tana River &amp; Lagh Dera</span><input type="checkbox" data-layer="rivers" checked /></label>
+                  <label class="layer-toggle"><span><span class="legend-dot" style="background:#f59e0b"></span>Extreme Flood Zones</span><input type="checkbox" data-layer="flood" /></label>
+                  <label class="layer-toggle"><span><span class="legend-dot" style="background:#06b6d4"></span>325 Water Pans</span><input type="checkbox" data-layer="waterpans" /></label>
+                  <label class="layer-toggle"><span><span class="legend-dot" style="background:#10b981"></span>16 Mosques (Civic Hubs)</span><input type="checkbox" data-layer="mosques" /></label>
+                  <label class="layer-toggle"><span><span class="legend-dot" style="background:#7c3aed"></span>Hirola &amp; Wildlife Corridors</span><input type="checkbox" data-layer="wildlife" checked /></label>
+                </div>
+              </div>
+              <div class="feature-inspector" id="feature-inspector">
+                <strong>📍 Spatial Inspector</strong>
+                <p style="margin:0.4rem 0 0;color:var(--text-muted);">
+                  Click any sub-county polygon, Dadaab camp, borehole, or Hirola sanctuary on the map to inspect its factual telemetry, REACH 2026 indicators, and ML risk score.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- CGIAR AAAA-Inspired Adaptation Investment Simulator -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" data-i18n="sim_title">CGIAR-Inspired Garissa Adaptation Investment Simulator</h2>
+              <p class="card-sub">Align investments with Garissa CIDP III, GISEDP, Governor's Manifesto &amp; Shirika Plan (2025–2035). Adjust levers to model community outcomes.</p>
+            </div>
+            <span class="tag scenario">Interactive Policy Scenario Model</span>
+          </div>
+          <div class="sim-grid">
+            <div>
+              <div class="slider-row">
+                <label><span>☀️ Solarize Diesel Boreholes + IoT Telemetry</span><span id="val-solar">45%</span></label>
+                <input type="range" id="sim-solar" min="0" max="100" value="45" />
+              </div>
+              <div class="slider-row">
+                <label><span>🔥 Clean Cooking &amp; Prosopis Briquettes Adoption</span><span id="val-cook">40%</span></label>
+                <input type="range" id="sim-cook" min="0" max="100" value="40" />
+              </div>
+              <div class="slider-row">
+                <label><span>🏞️ Managed Aquifer Recharge (Sand Dams &amp; Half-Moons)</span><span id="val-mar">35%</span></label>
+                <input type="range" id="sim-mar" min="0" max="100" value="35" />
+              </div>
+              <div class="slider-row">
+                <label><span>🎨 Youth Value-Addition (Digital, Tie-and-Dye, Qasil)</span><span id="val-youth">50%</span></label>
+                <input type="range" id="sim-youth" min="0" max="100" value="50" />
+              </div>
+              <div class="slider-row">
+                <label><span>💳 Unrestricted Cash &amp; Shock-Responsive Protection</span><span id="val-cash">60%</span></label>
+                <input type="range" id="sim-cash" min="0" max="100" value="60" />
+              </div>
+            </div>
+            <div class="sim-metric-grid">
+              <div class="sim-metric">
+                <div class="lbl">Projected Dadaab Water Supply</div>
+                <div class="val" id="out-lpd">16.8 L/p/d</div>
+                <div class="kpi-sub">Baseline: 10.6 L/p/d (Target: 20 L Sphere)</div>
+              </div>
+              <div class="sim-metric">
+                <div class="lbl">Firewood Collection Radius</div>
+                <div class="val" id="out-radius">36.4 km</div>
+                <div class="kpi-sub">Baseline: 55 km (cuts GBV route exposure)</div>
+              </div>
+              <div class="sim-metric">
+                <div class="lbl">Refugee Monthly Income vs MEB</div>
+                <div class="val" id="out-income">KES 12,150</div>
+                <div class="kpi-sub">Baseline: KES 7,532 (MEB: KES 16,836)</div>
+              </div>
+              <div class="sim-metric">
+                <div class="lbl">Prosopis Cleared to Green Fuel</div>
+                <div class="val" id="out-prosopis">126 km²</div>
+                <div class="kpi-sub">Protects native Acacia &amp; Tana grazing</div>
+              </div>
+              <div class="sim-metric" style="grid-column: 1 / -1; background: var(--emerald-50); border-color: #a7f3d0;">
+                <div class="lbl" style="color:var(--emerald-600);">CIDP III / GISEDP / Shirika Readiness Score</div>
+                <div class="val" id="out-readiness" style="color:var(--teal-900);">68 / 100 — Transition Phase Advancing</div>
+                <div class="kpi-sub" id="out-note">Combining solarized boreholes with Prosopis briquettes and youth digital/craft bridges turns humanitarian cost into county resilience.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 2: MERTI AQUIFER & WATER ML ==================== -->
+    <section id="panel-aquifer" role="tabpanel" aria-labelledby="tab-aquifer" hidden>
+      <div class="panel-inner">
+        <div class="verdict-box" id="aquifer-verdict"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Merti Aquifer Beneath Dadaab (1992–2030)</h2>
+                <p class="card-sub">Observed historical drawdown &amp; L/person/day vs. 2030 BAU &amp; Shirika Solar+MAR scenarios</p>
+              </div>
+              <span class="tag observed">BGS / Blandenier / UNHCR / REACH 2026</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-aquifer"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Garissa Borehole Power Source Reality (n=190)</h2>
+                <p class="card-sub">61.3% of known-power boreholes rely solely on diesel generators — driving pumping failures</p>
+              </div>
+              <span class="tag observed">Garissa Field Survey</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-power"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">scikit-learn Borehole Failure Risk Model</h2>
+                <p class="card-sub" id="ml-metrics-sub">RandomForestClassifier (5-fold Stratified CV) trained on 142 labeled field boreholes</p>
+              </div>
+              <span class="tag ml">Real Python ML Output</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-ml-imp"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Hydrogeological Facts &amp; Salinity Guardrails</h2>
+                <p class="card-sub">Merti Aquifer freshwater lens (~200 km × 50 km) floating on saline margins</p>
+              </div>
+              <span class="tag observed">Verified Hydrogeology</span>
+            </div>
+            <ul id="aquifer-facts-list" style="margin:0;padding-left:1.15rem;font-size:0.86rem;display:flex;flex-direction:column;gap:0.5rem;"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Top 12 Diesel Boreholes Prioritized for Solarization &amp; IoT Telemetry</h2>
+              <p class="card-sub">Ranked by ML failure probability, diesel dependency, households served, and daily camel/livestock load (PII redacted)</p>
+            </div>
+            <span class="tag ml">ML Priority Ranking</span>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Top priority boreholes for solarization">
+            <table>
+              <thead>
+                <tr>
+                  <th>Borehole / Village</th>
+                  <th>Sub-County</th>
+                  <th>Status</th>
+                  <th>Depth (m)</th>
+                  <th>Yield (m³/hr)</th>
+                  <th>HHs Served</th>
+                  <th>Camels/Day</th>
+                  <th>ML Risk</th>
+                  <th>Priority Score</th>
+                </tr>
+              </thead>
+              <tbody id="bh-priority-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 3: DEFORESTATION, LAND & CLIMATE ==================== -->
+    <section id="panel-land" role="tabpanel" aria-labelledby="tab-land" hidden>
+      <div class="panel-inner">
+        <div class="verdict-box amber" id="land-verdict"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Dadaab 31-Year Climate Trend (ERA5, 1995–2025)</h2>
+                <p class="card-sub">Downloaded from Copernicus/Open-Meteo ERA5: +0.52°C/decade warming &amp; 50.7% rainfall volatility</p>
+              </div>
+              <span class="tag observed">Open-Science Satellite Reanalysis</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-era5"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Invasive Prosopis juliflora (Mathenge) by Sub-County</h2>
+                <p class="card-sub">631 km² mapped across Garissa — inflates raw NDVI while degrading native pasture &amp; Tana banks</p>
+              </div>
+              <span class="tag observed">Garissa GIS Directorate</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-prosopis"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Dadaab Woodfuel Harvesting Radius Expansion (1992–2026)</h2>
+                <p class="card-sub">99% camp woodfuel reliance pushed harvesting from ~5 km to 50–60+ km — driving GBV &amp; host friction</p>
+              </div>
+              <span class="tag alert">Degradation &amp; Protection Link</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-woodfuel"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Proven Ecological Mitigation Playbook</h2>
+                <p class="card-sub">Turning ecological pressure into green jobs &amp; clean energy under GISEDP &amp; CIDP III</p>
+              </div>
+              <span class="tag hope">Evidence-Based Solutions</span>
+            </div>
+            <div id="mitigation-cards" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Google Earth Engine (GEE) Reproducible Monitoring Script</h2>
+              <p class="card-sub">Copy &amp; run directly in code.earthengine.google.com — MODIS NDVI trend, Hansen tree loss, Sentinel-2 Jilaal buffers, CHIRPS &amp; NASA GRACE</p>
+            </div>
+            <button type="button" class="btn" id="copy-gee-btn">📋 Copy GEE Script</button>
+          </div>
+          <div class="code-box" id="gee-code-preview">Loading Google Earth Engine script...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 4: SOMALI CULTURE, FAITH & INDIGENOUS KNOWLEDGE ==================== -->
+    <section id="panel-culture" role="tabpanel" aria-labelledby="tab-culture" hidden>
+      <div class="panel-inner">
+        <div class="hero" style="background:linear-gradient(125deg, #065f46 0%, #0f766e 50%, #92400e 115%);">
+          <div class="hero-badge-row">
+            <span class="hero-badge">🗣️ Af-Soomaali AI Sovereignty</span>
+            <span class="hero-badge">🌿 Refugee &amp; Host Ethnobotany</span>
+            <span class="hero-badge">☪️ Islamic Environmental Stewardship</span>
+            <span class="hero-badge">📜 Xeer &amp; Maanso Oral Governance</span>
+          </div>
+          <h1 data-i18n="culture_hero_title">Culture, Faith &amp; Af-Soomaali: The Heart of Community Adoption</h1>
+          <p id="somali-ai-gap-text"></p>
+        </div>
+
+        <!-- Ethnobotany Explorer -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Somali &amp; Refugee Indigenous Ethnobotany Archive (Dhirta Daawooyinka)</h2>
+              <p class="card-sub">Peer-reviewed medicinal, veterinary, drought-fodder &amp; value-addition plants documented with Garissa &amp; Dadaab communities</p>
+            </div>
+            <input type="search" id="herb-search" placeholder="Search Somali or botanical name (e.g., Qudhac, Qasil, camel)..." style="padding:0.45rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;min-width:260px;font-family:inherit;" />
+          </div>
+          <div class="grid-3" id="herb-grid"></div>
+        </div>
+
+        <!-- Islamic Stewardship & Xeer -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Islamic Environmental Stewardship &amp; Somali Xeer Governance</h2>
+              <p class="card-sub">Aligning climate adaptation with lived faith and elder consensus (73% of Dadaab &amp; 42% of Garissa host out-of-formal-school youth attend Duksi/Madrassa)</p>
+            </div>
+            <span class="tag hope">High-Trust Community Framing</span>
+          </div>
+          <div class="grid-3" id="faith-grid"></div>
+        </div>
+
+        <!-- Seasons & Oral Traditions -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Somali Pastoralist Calendar (Xilliyada Sannadka)</h2>
+                <p class="card-sub">Pairing indigenous Xiddigis weather knowledge with ERA5 &amp; GEE forecasts</p>
+              </div>
+              <span class="tag observed">Bimodal ASAL Ecology</span>
+            </div>
+            <div id="seasons-list" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Maanso Oral Media &amp; Somali AI Inclusion Roadmap</h2>
+                <p class="card-sub">Bypassing literacy &amp; connectivity barriers through Gabay, Buraanbur, Geeraar &amp; Voice-First Somali ASR/TTS</p>
+              </div>
+              <span class="tag ml">Voice-First Civic AI</span>
+            </div>
+            <div id="oral-list" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 5: SHIRIKA PLAN, REACH 2026 & HOPE ==================== -->
+    <section id="panel-shirika" role="tabpanel" aria-labelledby="tab-shirika" hidden>
+      <div class="panel-inner">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">REACH June 2026: Garissa Host vs. Dadaab Refugee</h2>
+                <p class="card-sub">n=720 Garissa host HHs; n=413 Dadaab refugee HHs (June 9–25, 2026; 2019 census weighted)</p>
+              </div>
+              <span class="tag observed">REACH 2026 MSNA / WASH / AAP</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-reach"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Monthly Income vs. Minimum Expenditure Basket (KES)</h2>
+                <p class="card-sub">Dadaab income covers 45% of MEB; 89% of Garissa host &amp; 68% of Dadaab prefer unrestricted cash</p>
+              </div>
+              <span class="tag alert">Livelihood &amp; Market Readiness</span>
+            </div>
+            <div class="chart-box"><canvas id="chart-meb"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Community Story of Hope -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Community Story of Hope: Youth, Women &amp; Sovereign Integration</h2>
+              <p class="card-sub">Real local institutions turning Shirika Plan (launched March 28, 2025) &amp; GISEDP into dignity, skills, and shared prosperity</p>
+            </div>
+            <span class="tag hope">From Aid to Self-Reliance</span>
+          </div>
+          <div class="grid-2" id="hope-grid"></div>
+        </div>
+
+        <!-- K-Means Adaptation Priority Table -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Garissa Adaptation Investment Priority Matrix (K-Means ML Clustering)</h2>
+              <p class="card-sub">All 7 Garissa Sub-Counties + 4 Dadaab Refugee Hubs ranked for CIDP III, GISEDP &amp; Shirika Plan financing</p>
+            </div>
+            <span class="tag ml">scikit-learn K-Means (k=3)</span>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Adaptation investment priority matrix">
+            <table>
+              <thead>
+                <tr>
+                  <th>Spatial Unit</th>
+                  <th>Category</th>
+                  <th>Population</th>
+                  <th>Poverty %</th>
+                  <th>Flood Exp %</th>
+                  <th>Water Stress</th>
+                  <th>Prosopis km²</th>
+                  <th>Priority Index</th>
+                  <th>ML Investment Tier</th>
+                </tr>
+              </thead>
+              <tbody id="priority-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 6: AGENTIC GEOAI & GRM ==================== -->
+    <section id="panel-agents" role="tabpanel" aria-labelledby="tab-agents" hidden>
+      <div class="panel-inner">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Dual-Mode Agentic Civic Intelligence &amp; Two-Way GRM</h2>
+              <p class="card-sub">Works offline with verified Garissa data or connects live to Gemini API (configure securely in topbar — key stays in your browser session only).</p>
+            </div>
+            <span class="tag ml" id="agent-mode-badge">Offline Factual Mode Active</span>
+          </div>
+
+          <div class="agent-shell">
+            <div>
+              <div class="kpi-label" style="margin-bottom:0.5rem;">Select Agentic Persona</div>
+              <button type="button" class="persona-btn active" data-persona="aquifer">
+                <strong>💧 Resource &amp; Aquifer Agent</strong>
+                <span>Merti borehole stress, diesel failures, flood/WASH advisories</span>
+              </button>
+              <button type="button" class="persona-btn" data-persona="eco">
+                <strong>🌳 Eco-Stewardship Agent</strong>
+                <span>Prosopis briquettes, clean cooking, safe firewood corridors, Hirola</span>
+              </button>
+              <button type="button" class="persona-btn" data-persona="youth">
+                <strong>🎨 Youth Market &amp; Craft Agent</strong>
+                <span>Tie-and-dye, Qasil, Dhiil crafts &amp; Hagadera digital gig pricing</span>
+              </button>
+              <button type="button" class="persona-btn" data-persona="culture">
+                <strong>🗣️ Somali Cultural &amp; GRM Agent</strong>
+                <span>Buraanbur/Gabay scripts (WASH, FGM, HIV) &amp; anonymous GRM triage</span>
+              </button>
+
+              <div style="margin-top:0.85rem;font-size:0.78rem;color:var(--text-muted);">
+                <strong>Quick Prompts:</strong>
+                <div style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.4rem;">
+                  <button type="button" class="btn secondary quick-q" style="text-align:left;font-size:0.76rem;padding:0.45rem 0.65rem;">Which Dadaab boreholes need solarization first?</button>
+                  <button type="button" class="btn secondary quick-q" style="text-align:left;font-size:0.76rem;padding:0.45rem 0.65rem;">Draft a Somali Buraanbur message on water conservation (Israf)</button>
+                  <button type="button" class="btn secondary quick-q" style="text-align:left;font-size:0.76rem;padding:0.45rem 0.65rem;">Price &amp; package Nyota Farsamo tie-and-dye + Qasil for Nairobi buyers</button>
+                  <button type="button" class="btn secondary quick-q" style="text-align:left;font-size:0.76rem;padding:0.45rem 0.65rem;">How can Prosopis Mathenge become green jobs for host &amp; refugee youth?</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="chat-log" id="chat-log" aria-live="polite">
+                <div class="msg bot">
+                  <strong>As-salamu alaykum / Soo dhowow!</strong> I am your Garissa Adaptation Atlas &amp; Shirika Plan Civic Intelligence Agent. Ask in English, <em>Af-Soomaali</em>, or Kiswahili about Merti Aquifer boreholes, deforestation/Prosopis mitigation, youth value-addition, or Somali cultural outreach. Connect your Gemini API key in the top bar for live generative responses!
+                </div>
+              </div>
+              <form class="chat-form" id="chat-form">
+                <input type="text" id="chat-input" placeholder="Ask about Garissa boreholes, Prosopis, Somali ethnobotany, or Shirika Plan..." required />
+                <button type="submit" class="btn">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Garissa Adaptation Atlas &amp; Shirika Sovereign Hub</strong> — Built for Garissa County (CIDP III / GISEDP), Shirika Plan (2025–2035) &amp; 6th AIFOD Global Summit (UNON Nairobi, Feb 2027).
+    </div>
+    <div>
+      Sources: Garissa County GIS &amp; Water Telemetry (PII-Redacted) • REACH Kenya June/Nov 2026 • UNHCR • WFP • UNICEF • Mercy Corps • Copernicus ERA5 • CGIAR AAAA.
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog: Gemini API Configuration (Modern Web Guidance) -->
+  <dialog id="gemini-dialog" closedby="any" aria-labelledby="gemini-dialog-title">
+    <h1 id="gemini-dialog-title">🔐 Secure Gemini API Configuration</h1>
+    <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">
+      Your API key is stored <strong>only in this browser tab's <code>sessionStorage</code></strong> and sent directly to Google's Gemini endpoint. It is <strong>never</strong> committed to GitHub or logged on any third-party server.
+    </p>
+    <form method="dialog" id="gemini-form">
+      <label for="gemini-key-input" style="font-size:0.82rem;font-weight:700;">Gemini API Key (AIza...)</label>
+      <input type="password" id="gemini-key-input" placeholder="Paste your GOOGLE_API_KEY here" autocomplete="off" autofocus />
+      <label for="gemini-model-select" style="font-size:0.82rem;font-weight:700;">Model</label>
+      <select id="gemini-model-select">
+        <option value="gemini-2.5-flash">gemini-2.5-flash (Fast, Low-Bandwidth Civic Assistant)</option>
+        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+      </select>
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.5rem;">
+        <button type="button" class="btn secondary" id="clear-gemini-btn">Clear Key</button>
+        <button type="submit" value="cancel" class="btn secondary">Cancel</button>
+        <button type="submit" value="save" class="btn">Save for Session</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal Dialog: AIFOD 2027 Summit Brief -->
+  <dialog id="aifod-dialog" closedby="any" aria-labelledby="aifod-dialog-title">
+    <h1 id="aifod-dialog-title">🌍 6th AIFOD Global Summit (UNON Nairobi, 17–19 Feb 2027)</h1>
+    <div style="font-size:0.84rem;line-height:1.55;max-height:60vh;overflow:auto;">
+      <p><strong>Proposed Topic:</strong><br/>From Aid to Sovereign Integration: Agentic GeoAI &amp; Low-Connectivity Civic Intelligence for Shirika Plan &amp; GISEDP Communities in Garissa</p>
+      <p><strong>Session Abstract (Ready for Form):</strong><br/>Drawing on June 2026 REACH MSNA/WASH data, 190 field-surveyed Garissa boreholes, 31-year ERA5 satellite records, Garissa’s GISEDP, and Kenya’s Shirika Plan, this session demonstrates how an open-science Adaptation Atlas and Agentic GeoAI portal bridges 420,058 Dadaab refugees and Garissa host communities. It pairs ML-driven Merti Aquifer solarization and Prosopis-to-briquettes eco-stewardship with Af-Soomaali cultural media, ethnobotany, and youth market-readiness tools—turning severe multi-sector needs into bankable county-led public-private partnerships.</p>
+      <p><strong>Matchmaking Angle:</strong><br/><em>What Garissa Offers:</em> County-led governance alignment (CIDP III / GISEDP), live PII-redacted GeoAI &amp; ML prototype, and high-trust community channels (Xeer, Duksi/Madrassa, Hagadera Digital Centre).<br/><em>What We Seek:</em> Compute/solar-IoT telemetry credits, blended finance for borehole solarization &amp; clean cooking, and partners for voice-first Af-Soomaali AI &amp; youth craft export bridges.</p>
+    </div>
+    <form method="dialog" style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:1rem;">
+      <button type="button" class="btn secondary" id="copy-aifod-btn">📋 Copy Brief</button>
+      <button type="submit" value="close" class="btn" autofocus>Close</button>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>

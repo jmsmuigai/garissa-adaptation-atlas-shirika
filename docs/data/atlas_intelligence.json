@@ -1,0 +1,1181 @@
+{
+  "metadata": {
+    "title": "Garissa Adaptation Atlas & Shirika Plan Sovereign Integration System",
+    "aifod_topic": "From Aid to Sovereign Integration: Agentic GeoAI & Low-Connectivity Civic Intelligence for Shirika Plan & GISEDP Communities in Garissa",
+    "summit": "6th AIFOD Global Summit (17\u201319 February 2027, UNON Nairobi)",
+    "data_governance": "Strictly factual. Distinguishes [OBSERVED/PUBLISHED] empirical data from [ML MODEL OUTPUT] and [POLICY SCENARIO]. All personal contact PII redacted under Kenya Data Protection Act (2019).",
+    "generated_by": "Python 3 + scikit-learn + GeoJSON/GEE Pipeline"
+  },
+  "reach_2026_evidence": {
+    "source": "REACH Kenya MSNA / MSNI / WASH / AAP Factsheets (June & Nov 2026) & UNHCR Kenya 2026",
+    "caveats": "Host community data weighted using KNBS 2019 census; face-to-face KoboCollect survey conducted 9\u201325 June 2026 (n=720 Garissa host HHs; n=413 Dadaab refugee HHs).",
+    "comparison": [
+      {
+        "indicator": "Households in Need (MSNI 3+)",
+        "garissa_host": 97,
+        "dadaab_refugee": 99,
+        "unit": "%",
+        "note": "Host/affected ASAL vs Refugee overall"
+      },
+      {
+        "indicator": "Severe Multi-Sector Need (MSNI 4/4+)",
+        "garissa_host": 54,
+        "dadaab_refugee": 78,
+        "unit": "%",
+        "note": "Extreme vulnerability tier"
+      },
+      {
+        "indicator": "Severe Needs in >1 Sector",
+        "garissa_host": 19,
+        "dadaab_refugee": 36,
+        "unit": "%",
+        "note": "Garissa: Shelter/Protection; Dadaab: WASH/Protection"
+      },
+      {
+        "indicator": "Water Walk >30 Minutes",
+        "garissa_host": 19,
+        "dadaab_refugee": 70,
+        "unit": "%",
+        "note": "Dadaab avg 10.6 L/p/d vs 20 L Sphere benchmark"
+      },
+      {
+        "indicator": "No Hand-Washing Facility",
+        "garissa_host": 67,
+        "dadaab_refugee": 88,
+        "unit": "%",
+        "note": "0% of observed Dadaab sites had both soap & water"
+      },
+      {
+        "indicator": "Wood as Primary Cooking Fuel",
+        "garissa_host": 80,
+        "dadaab_refugee": 99,
+        "unit": "%",
+        "note": "Plus 17% charcoal in host/affected counties"
+      },
+      {
+        "indicator": "Prefer Unrestricted Cash (1st Choice)",
+        "garissa_host": 89,
+        "dadaab_refugee": 68,
+        "unit": "%",
+        "note": "Strong market readiness vs in-kind aid"
+      },
+      {
+        "indicator": "Out-of-Formal-School Children in Duksi/Madrassa",
+        "garissa_host": 42,
+        "dadaab_refugee": 73,
+        "unit": "%",
+        "note": "High-trust Islamic & Somali community education channel"
+      }
+    ],
+    "income_vs_meb": {
+      "garissa_host_income_kes": 16026,
+      "garissa_host_meb_kes": 20074,
+      "dadaab_refugee_income_kes": 7532,
+      "dadaab_refugee_meb_kes": 16836,
+      "host_no_aid_12m_pct": 59,
+      "dadaab_high_rcsi_pct": 32,
+      "dadaab_population_june_2026": 420058,
+      "kenya_total_refugees_june_2026": 857065,
+      "dadaab_firewood_route_avoided_pct": 66,
+      "dadaab_women_avoid_night_pct": 57,
+      "dadaab_electricity_pct": 1,
+      "kalobeyei_electricity_pct": 42
+    }
+  },
+  "merti_aquifer_analysis": {
+    "verdict": "NUANCED SCIENTIFIC VERDICT: The Merti Aquifer beneath Dadaab is NOT collapsing regionally (active episodic flood-pulse recharge occurs via Lorian Swamp & Lagh Dera), BUT localized drawdown (~2m over 18 yrs), saline intrusion risk at lens margins (Hagadera >3,000 \u00b5S/cm), diesel-pump failures (61.3% of known county boreholes rely on diesel only), and rapid population growth (~420k\u2013439k) create acute localized water scarcity (10.6 L/p/d).",
+    "sources": [
+      "BGS / IGAD / UN-IGRAC Merti Aquifer Assessments",
+      "Blandenier (2015), Univ. of Neuch\u00e2tel Hydrogeological Modeling",
+      "UNHCR / WEDC Loughborough Univ. Borehole Telemetry Archives",
+      "Garissa County Field Borehole Survey (n=190 boreholes)"
+    ],
+    "key_facts": {
+      "lens_dimensions": "~200 km long \u00d7 50 km wide freshwater lens surrounded by saline groundwater",
+      "strike_depth_m": "110\u2013180 m bgl (Garissa field median: 168 m)",
+      "dadaab_camp_boreholes": "28\u201330 deep production boreholes (~22\u201329 active)",
+      "dadaab_abstraction_m3_day": 10000,
+      "baseline_regional_recharge_m3_yr": "4.5\u20134.8 million m\u00b3/yr (diffuse/riverbed) + episodic Lorian flood pulses (Blandenier 2015)",
+      "historical_drawdown": "~2.0 m cumulative over 18 years in core camp wellfields; localized cones of depression near high-pumping zones",
+      "salinity_ec_core": "300\u20132,000 \u00b5S/cm (freshwater core)",
+      "salinity_ec_margin_risk": ">3,000 \u00b5S/cm (saline up-coning risk near Hagadera margin)"
+    },
+    "timeline": [
+      {
+        "year": 1992,
+        "dadaab_pop_k": 90,
+        "abstraction_m3_day": 2100,
+        "cumulative_drawdown_m": 0.0,
+        "litres_per_person_day": 23.3,
+        "type": "Observed/Archival"
+      },
+      {
+        "year": 2000,
+        "dadaab_pop_k": 130,
+        "abstraction_m3_day": 3200,
+        "cumulative_drawdown_m": 0.7,
+        "litres_per_person_day": 24.6,
+        "type": "Observed/Archival"
+      },
+      {
+        "year": 2011,
+        "dadaab_pop_k": 463,
+        "abstraction_m3_day": 9200,
+        "cumulative_drawdown_m": 2.0,
+        "litres_per_person_day": 19.9,
+        "type": "Observed (Horn Drought Peak / WEDC)"
+      },
+      {
+        "year": 2018,
+        "dadaab_pop_k": 210,
+        "abstraction_m3_day": 6800,
+        "cumulative_drawdown_m": 1.8,
+        "litres_per_person_day": 25.0,
+        "type": "Observed (UNHCR)"
+      },
+      {
+        "year": 2024,
+        "dadaab_pop_k": 395,
+        "abstraction_m3_day": 9800,
+        "cumulative_drawdown_m": 2.3,
+        "litres_per_person_day": 15.2,
+        "type": "Observed (UNHCR/NRC)"
+      },
+      {
+        "year": 2026,
+        "dadaab_pop_k": 420,
+        "abstraction_m3_day": 10000,
+        "cumulative_drawdown_m": 2.6,
+        "litres_per_person_day": 10.6,
+        "type": "Observed (REACH June 2026 \u2014 Fuel/Pump Bottlenecks)"
+      },
+      {
+        "year": 2030,
+        "dadaab_pop_k": 470,
+        "abstraction_m3_day": 11800,
+        "cumulative_drawdown_m": 3.4,
+        "litres_per_person_day": 11.0,
+        "type": "Modeled BAU (No Solar/MAR)"
+      },
+      {
+        "year": 2030,
+        "dadaab_pop_k": 470,
+        "abstraction_m3_day": 10500,
+        "cumulative_drawdown_m": 2.2,
+        "litres_per_person_day": 22.3,
+        "type": "Modeled Shirika (Solar + IoT Telemetry + MAR + Leak Fix)"
+      }
+    ]
+  },
+  "deforestation_and_land_degradation": {
+    "verdict": "YES \u2014 Severe localized woody biomass depletion around Dadaab (firewood collection radius expanded from ~5 km in the 1990s to 50\u201360+ km today) driven by 99% camp / 80% host woodfuel reliance, compounded by >631 km\u00b2 of invasive Prosopis juliflora (Mathenge) across Garissa sub-counties (choking Tana River & Lagh Dera rangelands while misleading raw NDVI satellite indices).",
+    "woodfuel_radius_timeline": [
+      {
+        "period": "1992\u20131998",
+        "radius_km": 5,
+        "driver": "Initial camp establishment; local Acacia/Commiphora harvesting"
+      },
+      {
+        "period": "2005\u20132011",
+        "radius_km": 22,
+        "driver": "Population surge to 463k; commercial charcoal kilns expanding"
+      },
+      {
+        "period": "2015\u20132020",
+        "radius_km": 40,
+        "driver": "Degraded inner ring; longer walks & host-refugee friction"
+      },
+      {
+        "period": "2024\u20132026",
+        "radius_km": 55,
+        "driver": "99% woodfuel reliance (REACH 2026); 66% avoid firewood routes due to GBV/safety risk"
+      }
+    ],
+    "prosopis_by_subcounty_km2": [
+      {
+        "sub_county": "Balambala",
+        "km2": 195
+      },
+      {
+        "sub_county": "Garissa Township",
+        "km2": 185
+      },
+      {
+        "sub_county": "Dadaab",
+        "km2": 120
+      },
+      {
+        "sub_county": "Fafi",
+        "km2": 50
+      },
+      {
+        "sub_county": "Lagdera",
+        "km2": 45
+      },
+      {
+        "sub_county": "Ijara",
+        "km2": 36
+      },
+      {
+        "sub_county": "Hulugho",
+        "km2": 0
+      }
+    ],
+    "mitigation_measures": [
+      {
+        "measure": "KEFRI / ILO PROSPECTS Prosopis-to-Briquettes & Biochar",
+        "impact": "Turns 631 km\u00b2 invasive Mathenge into sustainable charcoal, briquettes & soil biochar \u2014 sparing native Acacia trees while creating host-refugee green jobs.",
+        "alignment": "GISEDP Pillar 4 & CIDP III"
+      },
+      {
+        "measure": "Solar Mini-Grids & Clean Cooking (Kalobeyei 42% Benchmark)",
+        "impact": "Replicates Kalobeyei's 2019 solar mini-grid in Dadaab (<1% electricity today) + LPG/ethanol/rocket stoves to cut 99% woodfuel demand & GBV firewood-route risk.",
+        "alignment": "Shirika Plan & Kenya Energy Act"
+      },
+      {
+        "measure": "FMNR, Half-Moons (Zai Pits) & Hima Rangeland Reserves",
+        "impact": "Combines Farmer-Managed Natural Regeneration and water-harvesting earth bunds with traditional Somali Keyd & Islamic Hima rotational pasture protection.",
+        "alignment": "County CCAP & Pastoralist Xeer"
+      },
+      {
+        "measure": "Hirola Antelope & Native Acacia Corridor Protection",
+        "impact": "Satellite buffer alerts around Ijara Hirola Sanctuary (~250 critically endangered individuals) and Lagh Dera riparian zones.",
+        "alignment": "KWS / Garissa Wildlife Plan"
+      }
+    ]
+  },
+  "somali_culture_and_indigenous_knowledge": {
+    "ethnobotany_herbs": [
+      {
+        "somali": "Qudhac / Galool",
+        "botanical": "Vachellia tortilis (Acacia tortilis)",
+        "uses": "Iconic shade tree for Shir elder councils; dry-season pods (sagaram) sustain camels & goats; bark/root decoctions treat stomach ailments; gum applied to wounds.",
+        "source": "FAO / NIH PMC"
+      },
+      {
+        "somali": "Garas",
+        "botanical": "Dobera glabra",
+        "uses": "Critical drought 'famine food' (energy-dense seeds boiled 12\u201324 hrs to detoxify); trusted ecological indicator of soil moisture stress.",
+        "source": "ICRAF / NIH PMC"
+      },
+      {
+        "somali": "Higlo",
+        "botanical": "Cadaba heterotricha / mirabilis",
+        "uses": "Evergreen drought crisis fodder for camels & goats; ethnoveterinary dewormer; fragrant charred twigs (culay) sterilize & preserve traditional milk vessels (dhiil).",
+        "source": "FAO / Nomadic Peoples"
+      },
+      {
+        "somali": "Caday",
+        "botanical": "Salvadora persica",
+        "uses": "Natural antiseptic miswak toothbrush sticks (silica & fluoride); crushed roots used in pastoral ethnoveterinary care for livestock wounds.",
+        "source": "NIH PMC / ResearchGate"
+      },
+      {
+        "somali": "Gob (Qasil)",
+        "botanical": "Ziziphus mauritiana / spina-christi",
+        "uses": "Vitamin C-rich wild fruit; dried ground leaves make Qasil (renowned Somali organic cleanser with high export/youth value-addition potential); leaf infusions treat fever.",
+        "source": "Ethnobotanical Records"
+      },
+      {
+        "somali": "Dumei / Galgnal",
+        "botanical": "Cadaba farinosa",
+        "uses": "Traditional human & livestock pharmacopeia: leaf extracts for coughs, fevers, and deworming; root ash applied for snakebites and joint pain.",
+        "source": "ICRAF / PlantNet"
+      },
+      {
+        "somali": "Dhamas",
+        "botanical": "Conocarpus lancifolius",
+        "uses": "Resilient Horn of Africa riparian tree valued for shade, durable timber, and stabilizing Tana River / Lagh Dera banks against flash-flood erosion.",
+        "source": "FAO"
+      },
+      {
+        "somali": "Dheddin (Malmal)",
+        "botanical": "Commiphora spp. (Myrrh)",
+        "uses": "Aromatic resin burned (qabad) to disinfect homes & repel insects; potent natural antiseptic for wounds, respiratory care, and high-value resin trade.",
+        "source": "FAO / Nomadic Peoples"
+      }
+    ],
+    "pastoral_seasons": [
+      {
+        "somali": "Gu",
+        "months": "Apr \u2013 Jun",
+        "meaning": "Main rainy season \u2014 pasture regeneration, livestock breeding, peak milk production (84% dairy consumption in Garissa host HHs)."
+      },
+      {
+        "somali": "Hagaa",
+        "months": "Jul \u2013 Aug",
+        "meaning": "Cool, dry, windy inter-monsoon \u2014 pastoralists manage grazing reserves and harvest dry-season pods."
+      },
+      {
+        "somali": "Deyr",
+        "months": "Sep \u2013 Nov",
+        "meaning": "Secondary short rains \u2014 critical for aquifer flood-pulse recharge; El Ni\u00f1o/IOD anomalies trigger Tana & Lagh Dera flash floods."
+      },
+      {
+        "somali": "Jilaal",
+        "months": "Dec \u2013 Mar",
+        "meaning": "Harshest, hottest dry season \u2014 peak reliance on deep Merti boreholes, camels (Geel), and Xeer-protected Keyd grazing reserves."
+      }
+    ],
+    "islamic_stewardship": [
+      {
+        "principle": "Khalifah & Amanah (Stewardship & Trust)",
+        "arabic_somali": "Khaliifa & Amaano",
+        "application": "Humans are accountable trustees of Garissa's land and Merti Aquifer\u2014not owners with license to deplete."
+      },
+      {
+        "principle": "Israf Forbidden (Water Conservation)",
+        "arabic_somali": "Israaf la'aan",
+        "application": "Prophetic Hadith forbids wasting water even beside a flowing river\u2014grounding borehole metering, leak repair, and equitable tariffs in faith."
+      },
+      {
+        "principle": "Sadaqah Jariyah (Tree Planting as Charity)",
+        "arabic_somali": "Sadaqo Jaariyo",
+        "application": "Every native Acacia/Dhamas tree planted that shelters people, birds, or livestock counts as perpetual charity\u2014mobilizing Duksi & Madrassa youth (73% in Dadaab, 42% in Garissa host!)."
+      },
+      {
+        "principle": "Hima & Xeer Keyd (Protected Reserves)",
+        "arabic_somali": "Xeer & Keyd",
+        "application": "Aligns Islamic Hima conservation zones with Somali Xeer elder councils (Shir/Guurti) to prevent grazing & waterpoint conflict."
+      },
+      {
+        "principle": "Ansar & Muhajirun (Host-Refugee Solidarity)",
+        "arabic_somali": "Ansaar & Muhaajiriin",
+        "application": "Historic Medinan hospitality ethos transforms Shirika Plan host-refugee integration from 'aid burden' into shared dignity and brotherhood."
+      }
+    ],
+    "oral_and_ai_inclusion": {
+      "oral_genres": [
+        {
+          "name": "Gabay",
+          "role": "Prestigious alliterative Somali epic poetry\u2014traditional public policy, law, and community journalism."
+        },
+        {
+          "name": "Buraanbur",
+          "role": "Women's premier musical poetic form\u2014high-trust channel for peacebuilding, FGM abandonment, HIV/health, and WASH advocacy."
+        },
+        {
+          "name": "Geeraar",
+          "role": "Rhythmic mobilization verse\u2014ideal for rapid early-warning flood/drought alerts and youth civic engagement."
+        },
+        {
+          "name": "Xiddigis",
+          "role": "Indigenous Somali ethno-astronomy & weather forecasting\u2014paired with GEE/ERA5 satellite forecasts for co-produced early warnings."
+        }
+      ],
+      "somali_ai_gap": "Spoken by 20+ million people, yet mainstream LLMs suffer from an 'Illusion of Inclusion'\u2014poor tokenization, dialect bias against Af-Maay, and weak voice/ASR coverage. Building voice-first Af-Soomaali AI (building on Whisper/Wav2Vec2 ASR, SomBERTa, and local sovereign Ollama models) ensures elders, women, and pastoralists can consume climate, health, and market intelligence directly in their mother tongue."
+    }
+  },
+  "community_hope_and_youth": [
+    {
+      "name": "Hagadera Digital Centre (Dadaab Collective)",
+      "focus": "Refugee & host youth digital freelancing, coding, data annotation, and Somali NLP dataset creation.",
+      "portal_link": "Youth Market & Craft Bridge"
+    },
+    {
+      "name": "Nyota Farsamo Women's Collective",
+      "focus": "Tie-and-dye textiles, Qasil natural cosmetics, woven Dhiil & Alool crafts\u2014needing quality grading, pricing tiers, and direct buyer linkages.",
+      "portal_link": "AI Value-Addition Assistant"
+    },
+    {
+      "name": "KEFRI & ILO PROSPECTS Green Cooperatives",
+      "focus": "Host + refugee youth clearing invasive Prosopis (Mathenge) into sustainable briquettes, biochar, and animal feed.",
+      "portal_link": "Eco-Stewardship & Biomass Map"
+    },
+    {
+      "name": "Duksi, Madrassa & Mosque Civic Network",
+      "focus": "Reaching 73% of Dadaab youth and 42% of Garissa host youth outside formal school with bilingual Somali-English climate, WASH, and GRM literacy.",
+      "portal_link": "Two-Way GRM & Cultural Media"
+    }
+  ],
+  "borehole_ml": {
+    "model_name": "RandomForestClassifier (200 trees, balanced, 5-fold Stratified CV)",
+    "n_total_boreholes": 190,
+    "n_labeled_training": 142,
+    "n_at_risk_labeled": 28,
+    "cv_roc_auc_mean": 0.789,
+    "cv_roc_auc_std": 0.109,
+    "cv_accuracy_mean": 0.783,
+    "feature_importances": [
+      {
+        "feature": "Discharge Yield (m\u00b3/hr)",
+        "importance_pct": 24.9
+      },
+      {
+        "feature": "Daily Livestock Load",
+        "importance_pct": 21.6
+      },
+      {
+        "feature": "Borehole Depth (m)",
+        "importance_pct": 15.8
+      },
+      {
+        "feature": "Households Served",
+        "importance_pct": 13.7
+      },
+      {
+        "feature": "Dadaab Camp Corridor",
+        "importance_pct": 7.3
+      },
+      {
+        "feature": "Annual Breakdown Frequency",
+        "importance_pct": 6.9
+      },
+      {
+        "feature": "Solar / Hybrid Resilience",
+        "importance_pct": 4.4
+      },
+      {
+        "feature": "Dry-Season Failure History",
+        "importance_pct": 3.0
+      },
+      {
+        "feature": "Diesel-Only Power Dependency",
+        "importance_pct": 2.3
+      }
+    ],
+    "top_solarization_priorities": [
+      {
+        "village": "Kumahumato",
+        "sub_county": "Dadaab",
+        "ward": "",
+        "status": "Partially Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": "N/A",
+        "yield_m3_hr": 20.0,
+        "hh_served": 550,
+        "camels_day": 0,
+        "ml_failure_risk_prob": 0.848,
+        "solarization_priority_score": 83.8
+      },
+      {
+        "village": "Alikune",
+        "sub_county": "Dadaab",
+        "ward": "Abakaile",
+        "status": "Partially Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": 156.0,
+        "yield_m3_hr": 20.0,
+        "hh_served": 350,
+        "camels_day": 500,
+        "ml_failure_risk_prob": 0.761,
+        "solarization_priority_score": 83.2
+      },
+      {
+        "village": "Wearable",
+        "sub_county": "Fafi",
+        "ward": "Bura",
+        "status": "Non-Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": 40.0,
+        "yield_m3_hr": 7.0,
+        "hh_served": 250,
+        "camels_day": 30,
+        "ml_failure_risk_prob": 0.874,
+        "solarization_priority_score": 83.0
+      },
+      {
+        "village": "Balich 1",
+        "sub_county": "Balambala",
+        "ward": "Sankuri",
+        "status": "Non-Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": 50.0,
+        "yield_m3_hr": 10.0,
+        "hh_served": 600,
+        "camels_day": 0,
+        "ml_failure_risk_prob": 0.87,
+        "solarization_priority_score": 82.2
+      },
+      {
+        "village": "Saka 1",
+        "sub_county": "Balambala",
+        "ward": "Saka",
+        "status": "Non-Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": 10.0,
+        "yield_m3_hr": 20.0,
+        "hh_served": 700,
+        "camels_day": 0,
+        "ml_failure_risk_prob": 0.843,
+        "solarization_priority_score": 74.6
+      },
+      {
+        "village": "Ohiyo",
+        "sub_county": "Balambala",
+        "ward": "Balambala",
+        "status": "Non-Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": "N/A",
+        "yield_m3_hr": 2.2,
+        "hh_served": 210,
+        "camels_day": 50,
+        "ml_failure_risk_prob": 0.656,
+        "solarization_priority_score": 74.2
+      },
+      {
+        "village": "Homojo",
+        "sub_county": "Dadaab",
+        "ward": "Damajaley",
+        "status": "Non-Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": 220.0,
+        "yield_m3_hr": 14.0,
+        "hh_served": 250,
+        "camels_day": 2500,
+        "ml_failure_risk_prob": 0.529,
+        "solarization_priority_score": 73.8
+      },
+      {
+        "village": "Baraki 2",
+        "sub_county": "Lagdera",
+        "ward": "Baraki",
+        "status": "Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": 170.0,
+        "yield_m3_hr": 16.0,
+        "hh_served": 280,
+        "camels_day": 50,
+        "ml_failure_risk_prob": 0.58,
+        "solarization_priority_score": 71.9
+      },
+      {
+        "village": "Block Mudey",
+        "sub_county": "Balambala",
+        "ward": "Danyere",
+        "status": "Partially Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": 15.0,
+        "yield_m3_hr": 7.5,
+        "hh_served": 150,
+        "camels_day": 0,
+        "ml_failure_risk_prob": 0.869,
+        "solarization_priority_score": 71.9
+      },
+      {
+        "village": "Hadley",
+        "sub_county": "Balambala",
+        "ward": "Balambla",
+        "status": "Non-Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": 50.0,
+        "yield_m3_hr": 10.0,
+        "hh_served": 500,
+        "camels_day": 0,
+        "ml_failure_risk_prob": 0.786,
+        "solarization_priority_score": 71.8
+      },
+      {
+        "village": "Alikune",
+        "sub_county": "Dadaab",
+        "ward": "",
+        "status": "Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": "N/A",
+        "yield_m3_hr": 20.0,
+        "hh_served": 480,
+        "camels_day": 0,
+        "ml_failure_risk_prob": 0.428,
+        "solarization_priority_score": 71.6
+      },
+      {
+        "village": "Sikley",
+        "sub_county": "Balambala",
+        "ward": "Danyere ward",
+        "status": "Non-Functional",
+        "power_type": "Diesel Generator",
+        "depth_m": 20.0,
+        "yield_m3_hr": 15.0,
+        "hh_served": 50,
+        "camels_day": 0,
+        "ml_failure_risk_prob": 0.929,
+        "solarization_priority_score": 71.6
+      }
+    ],
+    "by_subcounty": {
+      "Balambala": {
+        "total": 64,
+        "non_or_partial_pct": 37.1,
+        "diesel_only_pct": 45.9,
+        "mean_ml_risk_pct": 60.4
+      },
+      "Dadaab": {
+        "total": 66,
+        "non_or_partial_pct": 9.2,
+        "diesel_only_pct": 75.4,
+        "mean_ml_risk_pct": 25.3
+      },
+      "Fafi": {
+        "total": 14,
+        "non_or_partial_pct": 14.3,
+        "diesel_only_pct": 50.0,
+        "mean_ml_risk_pct": 45.7
+      },
+      "Garissa Township": {
+        "total": 16,
+        "non_or_partial_pct": 27.3,
+        "diesel_only_pct": 55.6,
+        "mean_ml_risk_pct": 49.1
+      },
+      "Ijara": {
+        "total": 1,
+        "non_or_partial_pct": 0.0,
+        "diesel_only_pct": 0.0,
+        "mean_ml_risk_pct": 18.1
+      },
+      "Lagdera": {
+        "total": 27,
+        "non_or_partial_pct": 25.0,
+        "diesel_only_pct": 60.0,
+        "mean_ml_risk_pct": 58.9
+      },
+      "Other / Unspecified": {
+        "total": 2,
+        "non_or_partial_pct": 0.0,
+        "diesel_only_pct": 0.0,
+        "mean_ml_risk_pct": 89.8
+      }
+    }
+  },
+  "adaptation_priority_units": [
+    {
+      "name": "Ifo 1 Camp",
+      "type": "Dadaab Refugee Hub (Shirika Transition)",
+      "population": 95400,
+      "poverty_pct": 78.0,
+      "food_poverty_pct": 58.0,
+      "wasting_pct": 17.0,
+      "flood_exposed_pct": 45.0,
+      "prosopis_km2": 30.0,
+      "woodfuel_pct": 99.0,
+      "water_stress_idx": 89.2,
+      "clans_or_community": "High Flood Risk (0.0 km to flood zone) / Borehole Distance Gap",
+      "cidp_alignment": "Shirika Plan Municipal Integration (2025-2035) & GISEDP",
+      "adaptation_priority_index": 82.2,
+      "cluster_id": 0,
+      "investment_tier": "Tier 1: Critical Humanitarian-to-Development Stabilization"
+    },
+    {
+      "name": "Dagahaley Camp",
+      "type": "Dadaab Refugee Hub (Shirika Transition)",
+      "population": 109100,
+      "poverty_pct": 78.0,
+      "food_poverty_pct": 58.0,
+      "wasting_pct": 17.0,
+      "flood_exposed_pct": 42.0,
+      "prosopis_km2": 30.0,
+      "woodfuel_pct": 99.0,
+      "water_stress_idx": 89.2,
+      "clans_or_community": "High Flood Risk (0.0 km to flood zone) / Acute WASH Gap",
+      "cidp_alignment": "Shirika Plan Municipal Integration (2025-2035) & GISEDP",
+      "adaptation_priority_index": 81.2,
+      "cluster_id": 0,
+      "investment_tier": "Tier 1: Critical Humanitarian-to-Development Stabilization"
+    },
+    {
+      "name": "Ifo 2 Camp",
+      "type": "Dadaab Refugee Hub (Shirika Transition)",
+      "population": 89000,
+      "poverty_pct": 78.0,
+      "food_poverty_pct": 58.0,
+      "wasting_pct": 17.0,
+      "flood_exposed_pct": 24.0,
+      "prosopis_km2": 30.0,
+      "woodfuel_pct": 99.0,
+      "water_stress_idx": 87.2,
+      "clans_or_community": "Medium Flood Risk / Expanding Woodfuel Radius",
+      "cidp_alignment": "Shirika Plan Municipal Integration (2025-2035) & GISEDP",
+      "adaptation_priority_index": 75.0,
+      "cluster_id": 0,
+      "investment_tier": "Tier 1: Critical Humanitarian-to-Development Stabilization"
+    },
+    {
+      "name": "Hagadera Camp",
+      "type": "Dadaab Refugee Hub (Shirika Transition)",
+      "population": 145400,
+      "poverty_pct": 78.0,
+      "food_poverty_pct": 58.0,
+      "wasting_pct": 17.0,
+      "flood_exposed_pct": 18.0,
+      "prosopis_km2": 30.0,
+      "woodfuel_pct": 99.0,
+      "water_stress_idx": 87.2,
+      "clans_or_community": "Medium Flood Risk / Saline Margin Alert (EC >3,000 \u00b5S/cm risk)",
+      "cidp_alignment": "Shirika Plan Municipal Integration (2025-2035) & GISEDP",
+      "adaptation_priority_index": 73.1,
+      "cluster_id": 0,
+      "investment_tier": "Tier 1: Critical Humanitarian-to-Development Stabilization"
+    },
+    {
+      "name": "Balambala",
+      "type": "Host Sub-County",
+      "population": 99741,
+      "poverty_pct": 82.0,
+      "food_poverty_pct": 62.0,
+      "wasting_pct": 15.0,
+      "flood_exposed_pct": 15.0,
+      "prosopis_km2": 195.0,
+      "woodfuel_pct": 80.0,
+      "water_stress_idx": 77.9,
+      "clans_or_community": "Aulihan",
+      "cidp_alignment": "CIDP III & GISEDP Shared Host Services",
+      "adaptation_priority_index": 72.7,
+      "cluster_id": 2,
+      "investment_tier": "Tier 2: High Climate-Flood & Prosopis Restoration Priority"
+    },
+    {
+      "name": "Dadaab",
+      "type": "Host Sub-County",
+      "population": 185252,
+      "poverty_pct": 78.0,
+      "food_poverty_pct": 58.0,
+      "wasting_pct": 17.0,
+      "flood_exposed_pct": 22.0,
+      "prosopis_km2": 120.0,
+      "woodfuel_pct": 80.0,
+      "water_stress_idx": 74.4,
+      "clans_or_community": "Abdwak, Abdalla",
+      "cidp_alignment": "CIDP III & GISEDP Shared Host Services",
+      "adaptation_priority_index": 71.5,
+      "cluster_id": 2,
+      "investment_tier": "Tier 2: High Climate-Flood & Prosopis Restoration Priority"
+    },
+    {
+      "name": "Lagdera",
+      "type": "Host Sub-County",
+      "population": 103114,
+      "poverty_pct": 80.0,
+      "food_poverty_pct": 60.0,
+      "wasting_pct": 16.0,
+      "flood_exposed_pct": 5.0,
+      "prosopis_km2": 45.0,
+      "woodfuel_pct": 80.0,
+      "water_stress_idx": 77.0,
+      "clans_or_community": "Aulihan",
+      "cidp_alignment": "CIDP III & GISEDP Shared Host Services",
+      "adaptation_priority_index": 63.5,
+      "cluster_id": 2,
+      "investment_tier": "Tier 2: High Climate-Flood & Prosopis Restoration Priority"
+    },
+    {
+      "name": "Garissa Township",
+      "type": "Host Sub-County",
+      "population": 163914,
+      "poverty_pct": 48.0,
+      "food_poverty_pct": 35.0,
+      "wasting_pct": 10.0,
+      "flood_exposed_pct": 18.0,
+      "prosopis_km2": 185.0,
+      "woodfuel_pct": 80.0,
+      "water_stress_idx": 76.4,
+      "clans_or_community": "Abdwak, Munyoyaya, Malakote",
+      "cidp_alignment": "CIDP III & GISEDP Shared Host Services",
+      "adaptation_priority_index": 62.5,
+      "cluster_id": 1,
+      "investment_tier": "Tier 3: Rangeland Resilience & Market Corridors"
+    },
+    {
+      "name": "Fafi",
+      "type": "Host Sub-County",
+      "population": 132042,
+      "poverty_pct": 77.0,
+      "food_poverty_pct": 57.0,
+      "wasting_pct": 14.0,
+      "flood_exposed_pct": 5.0,
+      "prosopis_km2": 50.0,
+      "woodfuel_pct": 80.0,
+      "water_stress_idx": 66.1,
+      "clans_or_community": "Abdalla",
+      "cidp_alignment": "CIDP III & GISEDP Shared Host Services",
+      "adaptation_priority_index": 59.2,
+      "cluster_id": 2,
+      "investment_tier": "Tier 2: High Climate-Flood & Prosopis Restoration Priority"
+    },
+    {
+      "name": "Hulugho",
+      "type": "Host Sub-County",
+      "population": 118500,
+      "poverty_pct": 65.0,
+      "food_poverty_pct": 48.0,
+      "wasting_pct": 11.0,
+      "flood_exposed_pct": 5.0,
+      "prosopis_km2": 0.0,
+      "woodfuel_pct": 80.0,
+      "water_stress_idx": 74.4,
+      "clans_or_community": "Abdalla",
+      "cidp_alignment": "CIDP III & GISEDP Shared Host Services",
+      "adaptation_priority_index": 54.8,
+      "cluster_id": 1,
+      "investment_tier": "Tier 3: Rangeland Resilience & Market Corridors"
+    },
+    {
+      "name": "Ijara",
+      "type": "Host Sub-County",
+      "population": 141310,
+      "poverty_pct": 62.0,
+      "food_poverty_pct": 45.0,
+      "wasting_pct": 12.0,
+      "flood_exposed_pct": 5.0,
+      "prosopis_km2": 36.0,
+      "woodfuel_pct": 80.0,
+      "water_stress_idx": 35.0,
+      "clans_or_community": "Abdalla",
+      "cidp_alignment": "CIDP III & GISEDP Shared Host Services",
+      "adaptation_priority_index": 46.7,
+      "cluster_id": 1,
+      "investment_tier": "Tier 3: Rangeland Resilience & Market Corridors"
+    }
+  ],
+  "climate_era5": {
+    "source": "Open-Meteo ERA5 Reanalysis Archive (ECMWF/Copernicus, 1995-2025)",
+    "dadaab_stats": {
+      "warming_c_per_decade": 0.52,
+      "avg_tmax_1995_2004": 33.6,
+      "avg_tmax_2016_2025": 34.66,
+      "mean_annual_rain_mm": 250.4,
+      "rain_cv_pct": 50.7,
+      "min_rain_year": {
+        "year": 2005,
+        "mm": 70.8
+      },
+      "max_rain_year": {
+        "year": 2023,
+        "mm": 623.7
+      },
+      "rain_trend_mm_per_decade": 43.4
+    },
+    "garissa_town_stats": {
+      "warming_c_per_decade": 0.64,
+      "avg_tmax_1995_2004": 32.87,
+      "avg_tmax_2016_2025": 34.17,
+      "mean_annual_rain_mm": 272.2,
+      "rain_cv_pct": 53.7,
+      "min_rain_year": {
+        "year": 2005,
+        "mm": 75.3
+      },
+      "max_rain_year": {
+        "year": 2020,
+        "mm": 664.7
+      },
+      "rain_trend_mm_per_decade": 53.9
+    },
+    "series": {
+      "source": "Open-Meteo ERA5 Reanalysis Archive (ECMWF/Copernicus, 1995-2025)",
+      "dadaab": [
+        {
+          "year": 1995,
+          "rainfall_mm": 213.5,
+          "mean_tmax_c": 33.65
+        },
+        {
+          "year": 1996,
+          "rainfall_mm": 185.5,
+          "mean_tmax_c": 33.63
+        },
+        {
+          "year": 1997,
+          "rainfall_mm": 478.1,
+          "mean_tmax_c": 32.85
+        },
+        {
+          "year": 1998,
+          "rainfall_mm": 321.5,
+          "mean_tmax_c": 33.07
+        },
+        {
+          "year": 1999,
+          "rainfall_mm": 193.5,
+          "mean_tmax_c": 33.41
+        },
+        {
+          "year": 2000,
+          "rainfall_mm": 175.1,
+          "mean_tmax_c": 33.75
+        },
+        {
+          "year": 2001,
+          "rainfall_mm": 158.4,
+          "mean_tmax_c": 34.13
+        },
+        {
+          "year": 2002,
+          "rainfall_mm": 332.9,
+          "mean_tmax_c": 33.55
+        },
+        {
+          "year": 2003,
+          "rainfall_mm": 176.6,
+          "mean_tmax_c": 33.93
+        },
+        {
+          "year": 2004,
+          "rainfall_mm": 169.6,
+          "mean_tmax_c": 34.05
+        },
+        {
+          "year": 2005,
+          "rainfall_mm": 70.8,
+          "mean_tmax_c": 34.39
+        },
+        {
+          "year": 2006,
+          "rainfall_mm": 290.0,
+          "mean_tmax_c": 33.35
+        },
+        {
+          "year": 2007,
+          "rainfall_mm": 193.5,
+          "mean_tmax_c": 34.01
+        },
+        {
+          "year": 2008,
+          "rainfall_mm": 139.4,
+          "mean_tmax_c": 33.9
+        },
+        {
+          "year": 2009,
+          "rainfall_mm": 155.3,
+          "mean_tmax_c": 34.26
+        },
+        {
+          "year": 2010,
+          "rainfall_mm": 173.0,
+          "mean_tmax_c": 34.31
+        },
+        {
+          "year": 2011,
+          "rainfall_mm": 195.1,
+          "mean_tmax_c": 34.15
+        },
+        {
+          "year": 2012,
+          "rainfall_mm": 114.7,
+          "mean_tmax_c": 34.72
+        },
+        {
+          "year": 2013,
+          "rainfall_mm": 273.4,
+          "mean_tmax_c": 34.07
+        },
+        {
+          "year": 2014,
+          "rainfall_mm": 136.6,
+          "mean_tmax_c": 34.64
+        },
+        {
+          "year": 2015,
+          "rainfall_mm": 310.0,
+          "mean_tmax_c": 34.21
+        },
+        {
+          "year": 2016,
+          "rainfall_mm": 138.5,
+          "mean_tmax_c": 34.63
+        },
+        {
+          "year": 2017,
+          "rainfall_mm": 147.3,
+          "mean_tmax_c": 34.97
+        },
+        {
+          "year": 2018,
+          "rainfall_mm": 451.0,
+          "mean_tmax_c": 33.92
+        },
+        {
+          "year": 2019,
+          "rainfall_mm": 462.4,
+          "mean_tmax_c": 34.54
+        },
+        {
+          "year": 2020,
+          "rainfall_mm": 424.9,
+          "mean_tmax_c": 34.35
+        },
+        {
+          "year": 2021,
+          "rainfall_mm": 216.4,
+          "mean_tmax_c": 34.69
+        },
+        {
+          "year": 2022,
+          "rainfall_mm": 192.6,
+          "mean_tmax_c": 34.62
+        },
+        {
+          "year": 2023,
+          "rainfall_mm": 623.7,
+          "mean_tmax_c": 34.41
+        },
+        {
+          "year": 2024,
+          "rainfall_mm": 367.4,
+          "mean_tmax_c": 35.56
+        },
+        {
+          "year": 2025,
+          "rainfall_mm": 282.1,
+          "mean_tmax_c": 34.89
+        }
+      ],
+      "garissa_town": [
+        {
+          "year": 1995,
+          "rainfall_mm": 258.5,
+          "mean_tmax_c": 32.8
+        },
+        {
+          "year": 1996,
+          "rainfall_mm": 185.1,
+          "mean_tmax_c": 32.88
+        },
+        {
+          "year": 1997,
+          "rainfall_mm": 462.6,
+          "mean_tmax_c": 32.42
+        },
+        {
+          "year": 1998,
+          "rainfall_mm": 363.8,
+          "mean_tmax_c": 32.37
+        },
+        {
+          "year": 1999,
+          "rainfall_mm": 238.3,
+          "mean_tmax_c": 32.54
+        },
+        {
+          "year": 2000,
+          "rainfall_mm": 168.7,
+          "mean_tmax_c": 32.92
+        },
+        {
+          "year": 2001,
+          "rainfall_mm": 164.4,
+          "mean_tmax_c": 33.19
+        },
+        {
+          "year": 2002,
+          "rainfall_mm": 240.9,
+          "mean_tmax_c": 33.05
+        },
+        {
+          "year": 2003,
+          "rainfall_mm": 186.5,
+          "mean_tmax_c": 33.2
+        },
+        {
+          "year": 2004,
+          "rainfall_mm": 192.4,
+          "mean_tmax_c": 33.3
+        },
+        {
+          "year": 2005,
+          "rainfall_mm": 75.3,
+          "mean_tmax_c": 33.7
+        },
+        {
+          "year": 2006,
+          "rainfall_mm": 332.8,
+          "mean_tmax_c": 33.06
+        },
+        {
+          "year": 2007,
+          "rainfall_mm": 273.6,
+          "mean_tmax_c": 33.18
+        },
+        {
+          "year": 2008,
+          "rainfall_mm": 166.3,
+          "mean_tmax_c": 33.13
+        },
+        {
+          "year": 2009,
+          "rainfall_mm": 186.5,
+          "mean_tmax_c": 33.5
+        },
+        {
+          "year": 2010,
+          "rainfall_mm": 168.0,
+          "mean_tmax_c": 33.65
+        },
+        {
+          "year": 2011,
+          "rainfall_mm": 215.2,
+          "mean_tmax_c": 33.73
+        },
+        {
+          "year": 2012,
+          "rainfall_mm": 150.7,
+          "mean_tmax_c": 34.05
+        },
+        {
+          "year": 2013,
+          "rainfall_mm": 259.3,
+          "mean_tmax_c": 33.42
+        },
+        {
+          "year": 2014,
+          "rainfall_mm": 164.9,
+          "mean_tmax_c": 33.76
+        },
+        {
+          "year": 2015,
+          "rainfall_mm": 293.6,
+          "mean_tmax_c": 33.8
+        },
+        {
+          "year": 2016,
+          "rainfall_mm": 121.3,
+          "mean_tmax_c": 34.0
+        },
+        {
+          "year": 2017,
+          "rainfall_mm": 145.7,
+          "mean_tmax_c": 34.38
+        },
+        {
+          "year": 2018,
+          "rainfall_mm": 549.3,
+          "mean_tmax_c": 33.19
+        },
+        {
+          "year": 2019,
+          "rainfall_mm": 501.9,
+          "mean_tmax_c": 33.89
+        },
+        {
+          "year": 2020,
+          "rainfall_mm": 664.7,
+          "mean_tmax_c": 33.78
+        },
+        {
+          "year": 2021,
+          "rainfall_mm": 176.7,
+          "mean_tmax_c": 34.17
+        },
+        {
+          "year": 2022,
+          "rainfall_mm": 198.3,
+          "mean_tmax_c": 34.08
+        },
+        {
+          "year": 2023,
+          "rainfall_mm": 611.9,
+          "mean_tmax_c": 34.08
+        },
+        {
+          "year": 2024,
+          "rainfall_mm": 388.8,
+          "mean_tmax_c": 35.38
+        },
+        {
+          "year": 2025,
+          "rainfall_mm": 332.9,
+          "mean_tmax_c": 34.79
+        }
+      ]
+    }
+  }
+}

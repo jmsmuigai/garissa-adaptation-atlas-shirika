@@ -1,0 +1,131 @@
+{
+  "project": "Garissa Adaptation Atlas & Shirika Plan Sovereign Integration",
+  "privacy_compliance": "Kenya Data Protection Act (2019) \u2014 All personal contact PII redacted prior to export",
+  "boreholes_summary": {
+    "total": 190,
+    "by_subcounty": {
+      "Balambala": 64,
+      "Fafi": 14,
+      "Dadaab": 66,
+      "Garissa Township": 16,
+      "Lagdera": 27,
+      "Ijara": 1,
+      "Other / Unspecified": 2
+    },
+    "by_power": {
+      "Unknown": 49,
+      "No Power / Handpump": 2,
+      "Hybrid (Solar + Diesel)": 32,
+      "Diesel Generator": 87,
+      "Solar": 17,
+      "Grid Electricity": 3
+    },
+    "by_status": {
+      "Non-Functional": 22,
+      "Functional": 114,
+      "Partially Functional": 6,
+      "Unknown": 48
+    },
+    "total_hh_served": 82634,
+    "total_camels_day": 124575,
+    "total_cattle_day": 113565,
+    "total_goats_sheep_day": 349354,
+    "pii_fields_redacted": [
+      "Contact1name",
+      "Contact1telephonenumber",
+      "Contact2name",
+      "Contact2telephonenumber"
+    ],
+    "median_depth_m": 168.0,
+    "max_depth_m": 300.0,
+    "median_yield_m3_hr": 15.0
+  },
+  "gis_layers": {
+    "subcounties": 7,
+    "camps": 4,
+    "water_pans": 325,
+    "rivers": 233,
+    "mosques": 16,
+    "wildlife": 4,
+    "flood_extreme_polys": 1,
+    "subcounty_table": {
+      "Garissa Township": {
+        "population": 163914,
+        "population_exposed_flood": 29504,
+        "poverty_rate_pct": 48.0,
+        "food_poverty_pct": 35.0,
+        "dominant_clans": "Abdwak, Munyoyaya, Malakote",
+        "wasting_rate_pct": 10.0,
+        "prosopis_invasive_km2": 185.0,
+        "schools": 26,
+        "health_facilities": 12
+      },
+      "Dadaab": {
+        "population": 185252,
+        "population_exposed_flood": 40755,
+        "poverty_rate_pct": 78.0,
+        "food_poverty_pct": 58.0,
+        "dominant_clans": "Abdwak, Abdalla",
+        "wasting_rate_pct": 17.0,
+        "prosopis_invasive_km2": 120.0,
+        "schools": 66,
+        "health_facilities": 18
+      },
+      "Lagdera": {
+        "population": 103114,
+        "population_exposed_flood": 5155,
+        "poverty_rate_pct": 80.0,
+        "food_poverty_pct": 60.0,
+        "dominant_clans": "Aulihan",
+        "wasting_rate_pct": 16.0,
+        "prosopis_invasive_km2": 45.0,
+        "schools": 31,
+        "health_facilities": 11
+      },
+      "Balambala": {
+        "population": 99741,
+        "population_exposed_flood": 14961,
+        "poverty_rate_pct": 82.0,
+        "food_poverty_pct": 62.0,
+        "dominant_clans": "Aulihan",
+        "wasting_rate_pct": 15.0,
+        "prosopis_invasive_km2": 195.0,
+        "schools": 13,
+        "health_facilities": 3
+      },
+      "Fafi": {
+        "population": 132042,
+        "population_exposed_flood": 6602,
+        "poverty_rate_pct": 77.0,
+        "food_poverty_pct": 57.0,
+        "dominant_clans": "Abdalla",
+        "wasting_rate_pct": 14.0,
+        "prosopis_invasive_km2": 50.0,
+        "schools": 30,
+        "health_facilities": 12
+      },
+      "Ijara": {
+        "population": 141310,
+        "population_exposed_flood": 7065,
+        "poverty_rate_pct": 62.0,
+        "food_poverty_pct": 45.0,
+        "dominant_clans": "Abdalla",
+        "wasting_rate_pct": 12.0,
+        "prosopis_invasive_km2": 36.0,
+        "schools": 28,
+        "health_facilities": 10
+      },
+      "Hulugho": {
+        "population": 118500,
+        "population_exposed_flood": 5925,
+        "poverty_rate_pct": 65.0,
+        "food_poverty_pct": 48.0,
+        "dominant_clans": "Abdalla",
+        "wasting_rate_pct": 11.0,
+        "prosopis_invasive_km2": 0.0,
+        "schools": 25,
+        "health_facilities": 3
+      }
+    }
+  }
+}
